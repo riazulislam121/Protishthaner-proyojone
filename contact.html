@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="প্রতিষ্ঠানের প্রয়োজন-এর সাথে যোগাযোগ করুন।">
+  <title>যোগাযোগ - প্রতিষ্ঠানের প্রয়োজন</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+:root{--green:#0d4a3a;--deep:#08332a;--gold:#e3b75c;--paper:#f6f8f4;--card:#fff;--ink:#1d2b26;--muted:#5d6e66;--line:#dbe4dd}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:135px}
+body{font-family:"Hind Siliguri",sans-serif;background:var(--paper);color:var(--ink);line-height:1.8}
+a{text-decoration:none}
+h1,h2,.brand,.footer h3{font-family:"Noto Serif Bengali",serif}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.header{height:70px;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:100}
+.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700}
+.brand-icon{width:42px;height:46px;background:var(--gold);border-radius:21px 21px 6px 6px;display:grid;place-items:center}
+.menu-toggle{display:none;border:0;background:none;color:#fff;font-size:27px;cursor:pointer}
+.top-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;background:var(--card);padding:9px;border-bottom:2px solid var(--gold);position:sticky;top:70px;z-index:99}
+.top-nav a{color:var(--green);padding:5px 18px;border-radius:30px;font-weight:600;font-size:15px}
+.top-nav a:hover{background:#e7f0ea}
+.top-nav a.active{background:var(--green);color:#fff}
+.layout{display:flex}
+.sidebar{width:260px;flex-shrink:0;background:var(--card);border-right:1px solid var(--line);padding:24px 16px}
+.sidebar-heading{color:var(--green);font-size:18px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.menu-group{margin-bottom:18px}
+.menu-title,.main-menu{color:var(--green);font-weight:700;font-size:16px}
+.menu-link,.main-menu{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 10px;border-radius:8px}
+.menu-link{color:var(--ink);font-size:15px;margin-left:10px;border-left:2px solid var(--line);border-radius:0 8px 8px 0}
+.main-menu{padding-left:0;margin-bottom:18px}
+.menu-link:hover,.main-menu:hover{background:#e7f0ea;border-left-color:var(--gold)}
+.coming{font:700 9px Arial,sans-serif;color:#7a5a12;background:#fbefd3;padding:3px 7px;border-radius:20px;white-space:nowrap}
+.main-content{flex:1;min-width:0;padding:32px;max-width:1100px;margin:0 auto}
+.hero{background:var(--green);color:#fff;text-align:center;padding:70px 28px 48px;border-radius:50% 50% 18px 18px/150px 150px 18px 18px;border-top:6px solid var(--gold)}
+.hero-tag{color:var(--gold);font-weight:600}
+.hero h1{font-size:clamp(24px,3.5vw,36px);line-height:1.6;margin:10px 0 14px}
+.hero p{max-width:600px;margin:auto;color:#dcebe4;font-size:17px}
+.primary-btn{display:inline-block;background:var(--gold);color:var(--deep);padding:11px 28px;border-radius:30px;margin-top:26px;font-weight:700}
+.primary-btn:hover{background:#f2cd7e}
+.section{margin-top:52px}
+.section-heading{color:var(--green);font-size:24px;text-align:center}
+.section-heading::after{content:"";display:block;width:12px;height:12px;background:var(--gold);transform:rotate(45deg);margin:8px auto 14px}
+.section-description{color:var(--muted);text-align:center;max-width:620px;margin:0 auto 26px}
+.feature-grid,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature-card{background:var(--card);padding:24px;border:1px solid var(--line);border-radius:60px 60px 12px 12px;text-align:center}
+.feature-card:first-child{border:2px solid var(--gold)}
+.feature-icon{width:54px;height:54px;border-radius:50%;background:#e7f0ea;display:grid;place-items:center;font-size:24px;margin:0 auto 12px}
+.feature-card h3,.step h3{color:var(--green);font-size:18px}
+.feature-card p,.step p{color:var(--muted);font-size:15px}
+.step{text-align:center;border-top:2px solid var(--line);padding:0 10px}
+.step-number{width:40px;height:40px;margin:-21px auto 12px;border-radius:50%;background:var(--green);color:var(--gold);display:grid;place-items:center;font-weight:700}
+.privacy-box{background:#e7f0ea;border:1px solid #bcd3c5;border-radius:14px;padding:24px;margin-top:48px;text-align:center}
+.footer{background:var(--deep);color:#d3e3db;text-align:center;padding:30px 16px;border-top:4px solid var(--gold);font-size:14px}
+.footer h3{color:var(--gold);font-size:19px}
+@media(max-width:1000px){.feature-grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr;gap:38px}}
+@media(max-width:700px){
+.header{padding:0 14px}.brand{font-size:17px}.menu-toggle{display:block}
+.top-nav{gap:0}.top-nav a{padding:5px 10px;font-size:13px}
+.layout{display:block}.sidebar{display:none;width:100%}.sidebar.open{display:block}
+.main-content{padding:18px 14px}
+.hero{padding:56px 18px 34px;border-radius:50% 50% 16px 16px/90px 90px 16px 16px}
+.feature-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .page{max-width:820px;margin:0 auto;padding:32px 16px 48px}
+.page .text{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;margin-top:28px;font-size:17px;line-height:2}
+.text p+p{margin-top:16px}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand"><div class="brand-icon">📚</div><span>প্রতিষ্ঠানের প্রয়োজন</span></div>
+  </header>
+
+  <nav class="top-nav">
+    <a href="index.html">হোম</a>
+    <a href="about.html">আমাদের সম্পর্কে</a>
+    <a href="services.html">সেবাসমূহ</a>
+    <a href="contact.html" class="active">যোগাযোগ</a>
+  </nav>
+
+  <main class="page">
+    <section class="hero">
+      <h1>যোগাযোগ করুন</h1>
+      <p>প্রতিষ্ঠানের প্রয়োজন সম্পর্কে জানতে বা সহযোগিতা পেতে যোগাযোগ করুন।</p>
+    </section>
+    <div class="text">
+      <p>📧 ইমেইল: [আপনার ইমেইল]</p>
+      <p>📱 মোবাইল: [আপনার মোবাইল নম্বর]</p>
+      <p>📍 ঠিকানা: [আপনার ঠিকানা]</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <h3>প্রতিষ্ঠানের প্রয়োজন</h3>
+    <p>শিক্ষাপ্রতিষ্ঠানের কাজ সহজ করাই আমাদের লক্ষ্য।</p>
+    <p>© <span id="year"></span> প্রতিষ্ঠানের প্রয়োজন। সর্বস্বত্ব সংরক্ষিত।</p>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
